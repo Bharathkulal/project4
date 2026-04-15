@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Website</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="floating-hearts"></div>
+    </div>
+
+    <!-- Full-Screen Login Page -->
+    <div id="loginPage" class="login-page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <i class="fas fa-heart"></i>
+                    <h1>Family Love</h1>
+                    <p>Connect with your loved ones</p>
+                </div>
+
+                <form id="mainLoginForm" onsubmit="handleMainLogin(event)" class="login-form">
+                    <div class="form-group">
+                        <label for="mainUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" id="mainUsername" name="username" placeholder="Enter username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mainPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="mainPassword" name="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="login-divider">
+                    <span>Demo Credentials</span>
+                </div>
+
+                <div class="demo-credentials" style="display: none;">
+                    <div class="demo-card">
+                        <h4><i class="fas fa-user-circle"></i> Regular User</h4>
+                        <p><strong>Username:</strong> user</p>
+                        <p><strong>Password:</strong> 12345</p>
+                    </div>
+                    <div class="demo-card admin-demo">
+                        <h4><i class="fas fa-user-shield"></i> Admin User</h4>
+                        <p><strong>Username:</strong> BHARATH</p>
+                        <p><strong>Password:</strong> BHARATH73</p>
+                    </div>
+                </div>
+
+                <div class="login-footer" style="display: none;">
+                    <p>🔒 Your data is stored securely in your browser</p>
+                </div>
+            </div>
+
+            <div class="login-decorations">
+                <div class="decoration-item">💕</div>
+                <div class="decoration-item">👨‍👩‍👧‍👦</div>
+                <div class="decoration-item">🎉</div>
+                <div class="decoration-item">📸</div>
+                <div class="decoration-item">💐</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website (Hidden until login) -->
+    <div id="mainWebsite" class="main-website" style="display: none;">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i> Family Love
+            </div>
+            <button class="hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#tree" class="nav-link" onclick="navigateTo('tree')">Family Tree</a></li>
+                <li><a href="#gallery" class="nav-link" onclick="navigateTo('gallery')">Gallery</a></li>
+                <li><a href="#events" class="nav-link" onclick="navigateTo('events')">Events</a></li>
+                <li><a href="#messages" class="nav-link" onclick="navigateTo('messages')">Messages</a></li>
+                <li><a href="#quiz" class="nav-link" onclick="navigateTo('quiz')">Fun & Games</a></li>
+                <li class="admin-badge" id="adminBadge" style="display: none;">
+                    <span class="badge">ADMIN</span>
+                </li>
+                <li class="auth-item">
+                    <button class="btn-logout" id="logoutBtn" style="display: none;" onclick="logout()">Logout</button>
+                    <button class="btn-login" id="loginBtn" onclick="showLoginModal()">Login</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content modal-login">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="demo-text">Demo: user1/pass1 (user) | admin1/pass1 (admin)</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="container">
+                <div class="card card-hero">
+                    <h1><i class="fas fa-heart"></i> Welcome to Our Family</h1>
+                    <p>Celebrating love, memories, and togetherness</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" onclick="navigateTo('tree')">
+                        <i class="fas fa-tree"></i>
+                        <h3>Family Tree</h3>
+                        <p>Explore our family lineage</p>
+                        <button class="btn-small">View →</button>
+                    </div>
+                    <div class="card" onclick="navigateTo('gallery')">
+                        <i class="fas fa-images"></i>
+                        <h3>Gallery</h3>
+                        <p>View our precious moments</p>
+                        <button class="btn-small">View →</button>
+                    </div>
+                    <div class="card" onclick="navigateTo('events')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Events</h3>
+                        <p>Upcoming family events</p>
+                        <button class="btn-small">View →</button>
+                    </div>
+                    <div class="card" onclick="navigateTo('messages')">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Messages</h3>
+                        <p>Share messages and greetings</p>
+                        <button class="btn-small">View →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family Tree Page -->
+        <section id="tree" class="page">
+            <div class="container">
+                <h2>Family Tree</h2>
+                
+                <!-- Action Buttons -->
+                <div class="family-tree-actions">
+                    <button class="btn-primary btn-action" onclick="showViewFamily()">
+                        <i class="fas fa-eye"></i> View Family
+                    </button>
+                    <button class="btn-primary btn-action" onclick="showEditFamily()">
+                        <i class="fas fa-edit"></i> Edit Members
+                    </button>
+                    <button class="btn-primary btn-action" onclick="showAddMember()">
+                        <i class="fas fa-user-plus"></i> Add Members
+                    </button>
+                </div>
+
+                <!-- View Family Section -->
+                <div id="viewFamilySection" class="card" style="display: none;">
+                    <h3>👨‍👩‍👧‍👦 Family Members</h3>
+                    <div class="family-members-grid" id="familyMembersGrid">
+                        <!-- Family members loaded here -->
+                    </div>
+                </div>
+
+                <!-- Add Member Section -->
+                <div id="addMemberSection" class="card" style="display: none;">
+                    <h3>➕ Add New Family Member</h3>
+                    <form id="addMemberForm" onsubmit="handleAddMember(event)" class="member-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="memberName">Name:</label>
+                                <input type="text" id="memberName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberDOB">Date of Birth:</label>
+                                <input type="date" id="memberDOB">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="memberRelation">Relation:</label>
+                                <select id="memberRelation" required>
+                                    <option value="">Select Relation</option>
+                                    <option value="Father">Father</option>
+                                    <option value="Mother">Mother</option>
+                                    <option value="Brother">Brother</option>
+                                    <option value="Sister">Sister</option>
+                                    <option value="Grandfather">Grandfather</option>
+                                    <option value="Grandmother">Grandmother</option>
+                                    <option value="Uncle">Uncle</option>
+                                    <option value="Aunt">Aunt</option>
+                                    <option value="Cousin">Cousin</option>
+                                    <option value="Son">Son</option>
+                                    <option value="Daughter">Daughter</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="memberWork">Work/Profession:</label>
+                                <input type="text" id="memberWork" placeholder="e.g., Engineer, Doctor">
+                            </div>
+                            <div class="form-group">
+                                <label for="memberHobbies">Hobbies:</label>
+                                <input type="text" id="memberHobbies" placeholder="e.g., Reading, Sports">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="memberPhoto">📸 Select Photo from Gallery:</label>
+                            <input type="file" id="memberPhoto" accept="image/*" required>
+                            <small>Works on PC, Laptop, and Mobile phones</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Photo Preview:</label>
+                            <div id="photoPreview" class="photo-preview" style="text-align: center; padding: 1rem; border: 2px dashed var(--secondary-color); border-radius: 10px; color: var(--text-light);">
+                                No image selected
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Add Member</button>
+                    </form>
+                </div>
+
+                <!-- Edit Members Section -->
+                <div id="editFamilySection" class="card" style="display: none;">
+                    <h3>✏️ Edit Family Members</h3>
+                    <div id="editMembersContainer">
+                        <!-- Edit members loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section id="gallery" class="page">
+            <div class="container">
+                <h2>Family Gallery</h2>
+                
+                <!-- Upload Photo Section -->
+                <div class="card gallery-upload-section">
+                    <h3>📸 Add Photos to Gallery</h3>
+                    <form id="galleryUploadForm" onsubmit="handleGalleryUpload(event)" class="gallery-form">
+                        <div class="form-group">
+                            <label for="galleryTitle">Photo Title (Optional):</label>
+                            <input type="text" id="galleryTitle" placeholder="e.g., Family Picnic, Birthday Party">
+                        </div>
+                        <div class="form-group">
+                            <label for="galleryPhoto">📷 Select Photo from Gallery:</label>
+                            <input type="file" id="galleryPhoto" accept="image/*" required>
+                            <small>Works on PC, Laptop, and Mobile phones</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Photo Preview:</label>
+                            <div id="galleryPhotoPreview" class="photo-preview" style="text-align: center; padding: 1rem; border: 2px dashed var(--secondary-color); border-radius: 10px; color: var(--text-light);">
+                                No image selected
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-upload"></i> Upload to Gallery</button>
+                    </form>
+                </div>
+
+                <!-- Gallery Display -->
+                <h3 style="margin-top: 2rem;">📸 Family Photos</h3>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Gallery images loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Fullscreen Modal -->
+        <div id="galleryModal" class="gallery-modal" style="display: none;">
+            <span class="gallery-modal-close" onclick="closeGalleryFullscreen()">&times;</span>
+            <div class="gallery-modal-content">
+                <img id="galleryModalImage" src="" alt="Full screen photo">
+                <div class="gallery-modal-caption" id="galleryModalCaption"></div>
+                <div class="gallery-modal-nav">
+                    <button class="gallery-nav-btn prev" onclick="prevGalleryImage()">❮</button>
+                    <button class="gallery-nav-btn next" onclick="nextGalleryImage()">❯</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Page -->
+        <section id="events" class="page">
+            <div class="container">
+                <h2>Family Events</h2>
+                <button class="btn-primary" id="addEventBtn" style="display: none;" onclick="showEventModal()">
+                    <i class="fas fa-plus"></i> Add Event
+                </button>
+
+                <!-- Event Filter Buttons -->
+                <div class="event-filters">
+                    <button class="filter-btn active" onclick="filterEvents('all')">
+                        <i class="fas fa-list"></i> All Events
+                    </button>
+                    <button class="filter-btn" onclick="filterEvents('upcoming')">
+                        <i class="fas fa-arrow-right"></i> Upcoming
+                    </button>
+                    <button class="filter-btn" onclick="filterEvents('past')">
+                        <i class="fas fa-history"></i> Past
+                    </button>
+                    <button class="filter-btn" onclick="filterEvents('important')">
+                        <i class="fas fa-star"></i> Important
+                    </button>
+                </div>
+
+                <div class="events-list" id="eventsList">
+                    <!-- Events loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Page -->
+        <section id="messages" class="page">
+            <div class="container">
+                <h2>Family Messages</h2>
+                <div class="card">
+                    <form id="messageForm" onsubmit="handleAddMessage(event)">
+                        <div class="form-group">
+                            <label for="messageName">Your Name:</label>
+                            <input type="text" id="messageName" name="messageName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="messageText">Message:</label>
+                            <textarea id="messageText" name="messageText" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Page -->
+        <section id="quiz" class="page">
+            <div class="container">
+                <h2>Fun & Games - Family Quiz</h2>
+                
+                <!-- Admin Quiz Management -->
+                <div id="adminQuizSection" style="display: none;">
+                    <div class="card">
+                        <h3>Add Quiz Question</h3>
+                        <form id="quizForm" onsubmit="handleAddQuestion(event)">
+                            <div class="form-group">
+                                <label for="questionText">Question:</label>
+                                <input type="text" id="questionText" name="questionText" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="option1">Option 1:</label>
+                                    <input type="text" id="option1" name="option1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="option2">Option 2:</label>
+                                    <input type="text" id="option2" name="option2" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="option3">Option 3:</label>
+                                    <input type="text" id="option3" name="option3" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="option4">Option 4:</label>
+                                    <input type="text" id="option4" name="option4" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="correctAnswer">Correct Answer (1-4):</label>
+                                <input type="number" id="correctAnswer" name="correctAnswer" min="1" max="4" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Add Question</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quiz Settings</h3>
+                        <div class="form-group">
+                            <label for="numQuestions">Number of Questions per Game:</label>
+                            <input type="number" id="numQuestions" name="numQuestions" min="1" value="5">
+                        </div>
+                        <button class="btn-primary" onclick="updateQuizSettings()">Update Settings</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quiz Results & Reports</h3>
+                        <div class="results-table-container">
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Player Name</th>
+                                        <th>Score</th>
+                                        <th>Correct</th>
+                                        <th>Wrong</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsTableBody">
+                                    <!-- Results loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Play Section -->
+                <div id="quizPlaySection">
+                    <div class="card">
+                        <div id="quizStartScreen">
+                            <h3>Welcome to Family Quiz!</h3>
+                            <p>Test your knowledge about family trivia</p>
+                            <div class="form-group">
+                                <label for="playerName">Enter Your Name:</label>
+                                <input type="text" id="playerName" placeholder="Your name" required>
+                            </div>
+                            <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+                        </div>
+
+                        <div id="quizQuestionScreen" style="display: none;">
+                            <div class="quiz-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <p id="questionCounter">Question 1 of 5</p>
+                            </div>
+                            <h3 id="questionText"></h3>
+                            <div class="quiz-options" id="quizOptions">
+                                <!-- Options loaded here -->
+                            </div>
+                        </div>
+
+                        <div id="quizResultScreen" style="display: none;">
+                            <h3>Quiz Complete!</h3>
+                            <div class="result-stats">
+                                <div class="stat">
+                                    <h4>Total Score</h4>
+                                    <p class="score" id="finalScore">0/5</p>
+                                </div>
+                                <div class="stat">
+                                    <h4>Correct Answers</h4>
+                                    <p class="correct" id="correctCount">0</p>
+                                </div>
+                                <div class="stat">
+                                    <h4>Wrong Answers</h4>
+                                    <p class="wrong" id="wrongCount">0</p>
+                                </div>
+                            </div>
+                            <button class="btn-primary" onclick="restartQuiz()">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEventModal()">&times;</span>
+            <h2>Add Event</h2>
+            <form id="eventForm" onsubmit="handleAddEvent(event)">
+                <div class="form-group">
+                    <label for="eventName">Event Name:</label>
+                    <input type="text" id="eventName" name="eventName" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Date:</label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventCategory">Category:</label>
+                    <select id="eventCategory" name="eventCategory">
+                        <option value="normal">Normal Event</option>
+                        <option value="important">Important (Wedding, Anniversary, Big Day)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventDesc">Description:</label>
+                    <textarea id="eventDesc" name="eventDesc" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Event</button>
+            </form>
+        </div>
+    </div>
+
+    </div>
+    <!-- End Main Website -->
+
+    <script src="assets/script.js"></script>
+    <script>
+        // Check if user is already logged in on page load
+        window.addEventListener('load', function() {
+            const currentUserJSON = UniversalStorage.getItem('currentUser');
+            if (currentUserJSON) {
+                try {
+                    currentUser = JSON.parse(currentUserJSON);
+                    showMainWebsite();
+                    updateUserUI();
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
